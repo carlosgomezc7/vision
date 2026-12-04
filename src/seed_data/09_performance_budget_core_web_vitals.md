@@ -1,10 +1,10 @@
-# Performance Budget and Core Web Vitals
+# Performance Budget & Core Web Vitals (CRO Standard)
 
-A high-performing landing page converts visitors into customers. Slow pages lose leads before they read the headline.
+Every VISION Landing Page enforces strict Core Web Vitals targets:
 
-Target Benchmarks:
-- LCP (Largest Contentful Paint): < 2.5 seconds (optimized with Next.js `next/image` and modern webp/avif formats).
-- INP (Interaction to Next Paint): < 200 ms (lightweight JS, no render-blocking scripts).
-- CLS (Cumulative Layout Shift): <= 0.1 (explicit width and height on images and banners).
-
-Use `check_performance_budget` to audit estimated JS bundle size and animation counts before deployment.
+- **LCP < 1.5s** (aggressive CRO target for Ads and mobile traffic):
+  - Self-host `.woff2` variable fonts in `public/fonts/` with `<link rel="preload" as="font" crossorigin>` and `font-display: swap`.
+  - Use `WebP`/`AVIF` images with eager/priority loading ONLY on the Hero visual and `loading="lazy"` on below-the-fold images.
+  - Ship zero blocking JavaScript by default (Astro 5 static output).
+- **INP < 200ms**: Avoid heavy JS bundles on initial load; animate only GPU-friendly properties (`transform`, `opacity`).
+- **CLS <= 0.1**: Explicit dimensions (`width`/`height`) on images and icons, immutable cache headers on `/fonts/*` and `/_astro/*`.

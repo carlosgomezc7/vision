@@ -46,7 +46,25 @@
       "valor": [],
       "certeza": "not_determined",
       "_pista": "Qué problemas tienen hoy: 'no tenemos sitio web', 'el actual se ve anticuado', 'no se ve bien en celular', 'no genera contactos'"
+    },
+    "fuente_trafico": {
+      "valor": "",
+      "certeza": "not_determined",
+      "_pista": "Origen principal de visitas: Meta Ads | Google Ads | Orgánico SEO | Referidos / WhatsApp"
+    },
+    "objeciones_principales": {
+      "valor": [],
+      "certeza": "not_determined",
+      "_pista": "Las 3 principales dudas o frenos del cliente antes de comprar/contactar (alimentan la sección FAQ CRO)"
     }
+  },
+
+  "kit_recursos": {
+    "logo_svg_o_png_sin_fondo": false,
+    "fotos_reales_negocio": false,
+    "testimonios_verificables": false,
+    "whatsapp_o_correo_receptor": false,
+    "aviso_de_privacidad_listo": false
   },
 
   "identidad_visual_y_marca": {

@@ -122,7 +122,7 @@ class TestDiscoveryIngest:
         guide_str = get_client_intake_guide()
         guide = json.loads(guide_str)
         assert "bloques_de_escucha" in guide
-        assert len(guide["bloques_de_escucha"]) == 5
+        assert len(guide["bloques_de_escucha"]) == 6
         # Verify first block maps to repo tool
         first = guide["bloques_de_escucha"][0]
         assert "create_landing_page_specification" in first["herramienta_repo"]

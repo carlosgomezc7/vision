@@ -75,7 +75,14 @@ def get_client_intake_guide(focus_area: str = "all") -> str:
                 "pregunta_conversacional": "¿Qué secciones consideras indispensables y por qué medios prefieres que te contacten?",
                 "campo_destino": "estructura_y_contenido.secciones_requeridas y conversion_y_contacto",
                 "herramienta_repo": "create_landing_page_specification",
-                "para_que_lo_usa_el_repo": "Modula componentes independientes en src/components/landing/*.tsx."
+                "para_que_lo_usa_el_repo": "Modula componentes independientes en src/components/*.astro (o src/components/landing/*.tsx)."
+            },
+            {
+                "bloque": "6. CRO, Tráfico, 3 Objeciones y Kit Mínimo de Recursos",
+                "pregunta_conversacional": "¿De dónde llegará el tráfico (Meta Ads, Google Ads, orgánico), cuáles son las 3 dudas/objeciones más frecuentes y tienes listos logo SVG/PNG, fotos reales, testimonios y Aviso de Privacidad?",
+                "campo_destino": "perfil_negocio.fuente_trafico, objeciones_principales y kit_recursos",
+                "herramienta_repo": "manage_web_project y audit_client_readiness_score",
+                "para_que_lo_usa_el_repo": "Valida la compuerta de Fase 1 CRO antes de pasar a diseño y desarrollo."
             }
         ]
     }
@@ -131,6 +138,9 @@ def audit_client_readiness(payload: dict, store: VisionMemoryStore = None) -> st
         or contact.get("required_integrations")
     )
     domain = _extract_val(contact.get("dominio") or contact.get("domain_name"))
+    traffic_source = _extract_val(biz.get("fuente_trafico") or biz.get("traffic_source"))
+    top_objections = _extract_val(biz.get("objeciones_principales") or biz.get("top_objections"))
+    resource_kit = payload.get("kit_recursos") or payload.get("resource_kit") or {}
 
     confirmed_fields = {}
     missing_for_repo = []
@@ -229,6 +239,16 @@ def audit_client_readiness(payload: dict, store: VisionMemoryStore = None) -> st
     if _is_populated(company_name) and _is_populated(cta_goal):
         ready_pipeline.append("create_landing_page_specification")
 
+    cro_checklist = {
+        "traffic_source_defined": _is_populated(traffic_source),
+        "top_objections_defined": _is_populated(top_objections),
+        "resource_kit_provided": _is_populated(resource_kit),
+    }
+    if not cro_checklist["traffic_source_defined"]:
+        next_questions.append("¿Cuál será la fuente principal de tráfico? (Meta Ads, Google Ads, orgánico)")
+    if not cro_checklist["top_objections_defined"]:
+        next_questions.append("¿Cuáles son las 3 principales objeciones o dudas de tus prospectos antes de contactarte?")
+
     status = "READY_TO_BUILD" if score >= 80 and _is_populated(company_name) and _is_populated(cta_goal) else "NEEDS_CLIENT_INPUT"
 
     report = {
@@ -236,6 +256,7 @@ def audit_client_readiness(payload: dict, store: VisionMemoryStore = None) -> st
         "readiness_score": score,
         "client": company_name or "Cliente por definir",
         "confirmed_fields": confirmed_fields,
+        "cro_phase1_checklist": cro_checklist,
         "missing_for_repo": missing_for_repo,
         "next_questions_for_client": next_questions,
         "ready_to_execute_tools": ready_pipeline,
@@ -300,7 +321,7 @@ def ingest_discovery_data(payload: dict, store: VisionMemoryStore = None) -> str
         ) or ["Hero", "Servicios", "Nosotros", "Contacto"]
 
         domain = _extract_val(infra.get("dominio") or infra.get("domain_name")) or "Por definir"
-        hosting = _extract_val(infra.get("preferencia_hosting") or infra.get("hosting_preference")) or "Vercel / AWS"
+        hosting = _extract_val(infra.get("preferencia_hosting") or infra.get("hosting_preference")) or "Cloudflare Pages"
 
         digest = {
             "status": "INGESTED_SUCCESSFULLY",

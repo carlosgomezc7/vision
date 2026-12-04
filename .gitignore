@@ -7,3 +7,6 @@ chroma_db/
 .DS_Store
 *.db-wal
 *.db-shm
+vision_memory.db
+logs/
+dns_backups/

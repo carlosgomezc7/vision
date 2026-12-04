@@ -1,41 +1,25 @@
-# 🎯 Guía de Escucha al Cliente para Landing Pages Personalizadas
+# 🎯 Guía de Escucha al Cliente — VISION MCP (4 Fases CRO)
 *CTI Soluciones — Carlos Gómez*
 
-Esta guía está diseñada para que en tus reuniones con clientes te enfoques al **100% en escucharlos**, entender su negocio y capturar sus gustos estéticos sin preocuparte por tecnicismos ni código. Al terminar la plática, cada dato responderá a una necesidad exacta de tu repositorio **VISION MCP**.
+Esta guía está diseñada para que en tus reuniones con clientes te enfoques en **escuchar el negocio y capturar el brief CRO mínimo** sin saltarte fases. Cada dato alimenta directamente la máquina de estados `manage_web_project` de **VISION MCP**.
 
 ---
 
-## 🗺️ Matriz: Qué Escuchar del Cliente vs. Qué Necesita el Repo
+## 🗺️ Matriz: Qué Escuchar del Cliente (Fase 1 Discovery CRO)
 
-| # | Qué preguntarle / escuchar del cliente | Qué busca descubrir tu oído | En qué campo se guarda | Qué herramienta de VISION lo consume | Resultado tangible generado |
-|---|---|---|---|---|---|
-| **1** | *"¿Cómo se llama tu marca y qué problema resuelves mejor que nadie?"* | Nombre oficial y propuesta de valor única. | `nombre_empresa`<br>`propuesta_de_valor`<br>`sector_industria` | `create_landing_page_specification` | Título SEO, OpenGraph, copy del Hero y propósito central de la Landing. |
-| **2** | *"¿Qué es lo más importante que quieres que haga la persona al entrar a la página?"* | Objetivo de conversión directo (CTA). | `objetivo_principal_landing`<br>`llamado_a_la_accion_cta` | `create_landing_page_specification`<br>`audit_performance_budget` | Botón principal de llamada a la acción (WhatsApp, formulario, llamada, agenda). |
-| **3** | *"¿Qué sitios web te gustan o admiras? ¿Qué estilo visual imaginas?"* | Gusto estético del cliente (minimalista, elegante, audaz, sobrio, etc.). | `adjetivos_estilo_visual`<br>`sitios_de_referencia_que_le_gustan` | `generate_design_tokens_w3c`<br>`create_landing_page_specification` | Dirección visual, ritmo visual y componentes `shadcn/ui` adecuados. |
-| **4** | *"¿Cuentas con colores de marca o hay algún color que NO quieras ver jamás?"* | Paleta base y restricciones de marca. | `paleta_de_colores.colores_deseados_hex`<br>`colores_prohibidos_o_no_deseados` | `audit_theme_palette`<br>`export_tokens_to_stylesheet`<br>`check_wcag_accessibility` | Variables CSS (`:root`) con contraste estricto **WCAG 2.2 AA (4.5:1 / 3.0:1)**. |
-| **5** | *"¿Qué secciones consideras indispensables mostrar?"* | Estructura modular del contenido. | `secciones_requeridas` | `create_landing_page_specification` | Creación de componentes modulares bajo `src/components/landing/*.tsx`. |
-| **6** | *"¿Por qué medio prefieres que te contacten tus clientes?"* | Canales directos de conversión. | `canales_de_contacto`<br>`redes_sociales` | `create_landing_page_specification` | Componentes de Contacto, botón flotante de WhatsApp y pie de página accesible. |
-| **7** | *"¿Cuentas ya con dominio o fotografías propias?"* | Insumos gráficos e infraestructura. | `tiene_logotipo`<br>`recursos_fotograficos`<br>`dominio` | `audit_client_readiness` | Diagnóstico de preparación (Readiness Score %) y siguientes pasos. |
+| # | Qué preguntarle / escuchar | Qué valida tu oído | Campo en JSON | Herramienta VISION |
+|---|---|---|---|---|
+| **1** | *"¿Cuál es el objetivo único de esta página (WhatsApp, formulario, agenda o compra)?"* | **One Page, One Goal** (1 CTA principal). | `objetivo_principal_landing`, `llamado_a_la_accion_cta` | `manage_web_project`, `create_landing_page_specification` |
+| **2** | *"¿De dónde vendrá el tráfico y cuáles son las 3 dudas más comunes de tus prospectos?"* | Tráfico (Meta/Google Ads/orgánico) + 3 objeciones para FAQ. | `fuente_trafico`, `objeciones_principales` | `audit_client_readiness_score`, `cro-copywriter` |
+| **3** | *"¿Qué sitios admiras y qué colores representan tu marca (primario + acento)?"* | Dirección estética, paleta y restricciones. | `paleta_de_colores`, `adjetivos_estilo_visual` | `generate_design_tokens_w3c`, `audit_theme_palette` |
+| **4** | *"¿Tienes listos logo SVG/PNG, fotos reales, testimonios, WhatsApp/correo y Aviso de Privacidad?"* | **Kit Mínimo de Recursos** (bloquea Fase 2 si falta algo crítico). | `kit_recursos`, `tiene_logotipo`, `canales_de_contacto` | `audit_client_readiness_score`, `manage_web_project` |
+| **5** | *"¿Ya cuentas con dominio propio y correos corporativos activos?"* | Define **Caso A** (sin dominio) o **Caso B** (migración Cloudflare sin caídas). | `dominio` | `audit_domain_dns` (Fase 3) |
 
 ---
 
-## ⚡ Flujo en 3 Pasos con VISION MCP
+## ⚡ Ciclo Completo en 4 Fases con VISION MCP
 
-### Paso 1: Escuchar y recopilar
-Durante la reunión, anota libremente o completa [client_discovery_template.json](file:///home/carlosgomezc7/Projects/vision/templates/client_discovery_template.json).
-
-### Paso 2: Ejecutar el Diagnóstico de Preparación
-Pásale el JSON a VISION mediante la herramienta:
-```python
-audit_client_readiness(payload)
-```
-VISION te entregará:
-- **Índice de Preparación (`readiness_score`: 0–100%)**.
-- **Qué falta para el repo (`missing_for_repo`)**.
-- **Preguntas listas en español para enviar por WhatsApp o correo (`next_questions_for_client`)**.
-
-### Paso 3: Generar la Landing Page 100% Personalizada
-Cuando el puntaje sea óptimo, VISION ejecuta automáticamente:
-1. `generate_design_tokens_w3c` + `audit_theme_palette` (Tokens accesibles WCAG 2.2).
-2. `export_tokens_to_stylesheet` (Generación de CSS / Tailwind).
-3. `create_landing_page_specification` (Arquitectura Next.js modular por secciones).
+1. **Fase 1 — Discovery CRO:** `manage_web_project(action="start", ...)` + `audit_client_readiness_score(payload)` → si faltan recursos, genera checklist para el cliente antes de avanzar.
+2. **Fase 2 — Desarrollo CRO + Rendimiento:** Tokens WCAG AA (`>= 4.5:1`), `create_landing_page_specification(stack="astro")` (Astro 5 + Tailwind v4 + Cloudflare Pages por defecto; Next.js solo para apps), `H1 <= 10 palabras`, `LCP < 1.5s`, Tracking (GTM/GA4/Meta Pixel), `public/_headers`, `functions/api/contacto.ts` y `npm run check:full`.
+3. **Fase 3 — Dominio y Cloudflare:** `audit_domain_dns(domain)` (respaldo JSON previo, MX/SPF/DKIM/DMARC en nube gris, NS de Cloudflare, SSL Full Strict + Always Use HTTPS + Brotli).
+4. **Fase 4 — Despliegue y QA Go-Live:** `audit_golive_qa(url)` (HTTPS, redirecciones, `robots.txt`, `sitemap.xml`, `/aviso-de-privacidad/`, correos y CTA móvil/desktop) + `log_retrospective`.

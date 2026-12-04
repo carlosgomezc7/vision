@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vision-web-discovery-v2",
+  "title": "VISION Web Discovery CRO Payload",
+  "type": "object",
+  "required": ["meta", "business_profile", "branding_assets", "resource_kit", "technical_scope"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["discovery_date", "agent_version", "client_contact"],
+      "properties": {
+        "discovery_date": { "type": "string", "format": "date" },
+        "agent_version": { "type": "string", "const": "web-discovery-v2" },
+        "client_contact": { "type": "string" }
+      }
+    },
+    "business_profile": {
+      "type": "object",
+      "required": ["company_name", "business_sector", "value_proposition", "primary_goal", "target_audience", "traffic_source", "top_objections"],
+      "properties": {
+        "company_name": { "$ref": "#/$defs/stringField" },
+        "business_sector": { "$ref": "#/$defs/stringField" },
+        "value_proposition": { "$ref": "#/$defs/stringField" },
+        "primary_goal": { "$ref": "#/$defs/stringField" },
+        "target_audience": { "$ref": "#/$defs/stringField" },
+        "traffic_source": { "$ref": "#/$defs/stringField" },
+        "top_objections": { "$ref": "#/$defs/arrayField" }
+      }
+    },
+    "branding_assets": {
+      "type": "object",
+      "required": ["has_logo", "color_palette", "typography", "style_adjectives"],
+      "properties": {
+        "has_logo": { "$ref": "#/$defs/boolField" },
+        "logo_format_available": { "$ref": "#/$defs/arrayField" },
+        "color_palette": {
+          "type": "object",
+          "required": ["hex_codes", "disliked_colors"],
+          "properties": {
+            "hex_codes": { "$ref": "#/$defs/arrayField" },
+            "disliked_colors": { "$ref": "#/$defs/arrayField" }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "required": ["font_families", "has_web_license"],
+          "properties": {
+            "font_families": { "$ref": "#/$defs/arrayField" },
+            "has_web_license": { "$ref": "#/$defs/boolField" }
+          }
+        },
+        "style_adjectives": { "$ref": "#/$defs/arrayField" }
+      }
+    },
+    "resource_kit": {
+      "type": "object",
+      "required": ["logo_ready", "real_photos_ready", "testimonials_ready", "contact_channel_ready", "privacy_policy_ready"],
+      "properties": {
+        "logo_ready": { "type": "boolean" },
+        "real_photos_ready": { "type": "boolean" },
+        "testimonials_ready": { "type": "boolean" },
+        "contact_channel_ready": { "type": "boolean" },
+        "privacy_policy_ready": { "type": "boolean" }
+      }
+    },
+    "technical_scope": {
+      "type": "object",
+      "required": ["estimated_pages", "required_integrations", "preferred_stack", "content_provider"],
+      "properties": {
+        "estimated_pages": { "$ref": "#/$defs/intField" },
+        "required_integrations": { "$ref": "#/$defs/arrayField" },
+        "preferred_stack": { "$ref": "#/$defs/stringField" },
+        "content_provider": { "$ref": "#/$defs/stringField" }
+      }
+    },
+    "infrastructure": {
+      "type": "object",
+      "properties": {
+        "domain_name": { "$ref": "#/$defs/stringField" },
+        "has_corporate_email": { "$ref": "#/$defs/boolField" },
+        "hosting_preference": { "$ref": "#/$defs/stringField" },
+        "deadline": { "$ref": "#/$defs/stringField" },
+        "compliance_requirements": { "$ref": "#/$defs/arrayField" }
+      }
+    }
+  },
+  "$defs": {
+    "certainty": { "type": "string", "enum": ["reported", "supported", "not_determined", "conflict"] },
+    "stringField": { "type": "object", "required": ["value", "certainty"], "properties": { "value": { "type": "string" }, "certainty": { "$ref": "#/$defs/certainty" } } },
+    "boolField": { "type": "object", "required": ["value", "certainty"], "properties": { "value": { "type": "boolean" }, "certainty": { "$ref": "#/$defs/certainty" } } },
+    "intField": { "type": "object", "required": ["value", "certainty"], "properties": { "value": { "type": "integer", "minimum": 1 }, "certainty": { "$ref": "#/$defs/certainty" } } },
+    "arrayField": { "type": "object", "required": ["value", "certainty"], "properties": { "value": { "type": "array", "items": { "type": "string" } }, "certainty": { "$ref": "#/$defs/certainty" } } }
+  }
+}
